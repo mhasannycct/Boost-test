@@ -23,8 +23,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--ink);l
 
 /* ── NAV ── */
 nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;background:rgba(11,20,55,0.96);backdrop-filter:blur(16px);display:flex;align-items:center;padding:0 5vw;gap:40px}
-.nav-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:var(--white);letter-spacing:-.5px;white-space:nowrap}
-.nav-logo span{color:var(--emerald)}
+.nav-logo{display:flex;align-items:center;white-space:nowrap;flex-shrink:0}
+.nav-logo img{height:34px;width:auto;display:block;object-fit:contain}
 .nav-links{display:flex;gap:28px;margin:0 auto}
 .nav-links a{color:var(--gray2);font-size:14px;font-weight:500;text-decoration:none;transition:.2s}
 .nav-links a:hover{color:var(--white)}
@@ -36,6 +36,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;background:rgba(
   .nav-links{display:none}
   .nav-burger{display:flex}
   .nav-cta{display:none}
+  .nav-logo img{height:28px}
 }
 
 /* ── HERO ── */
@@ -155,8 +156,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;background:rgba(
 footer{background:var(--navy);color:var(--gray2);padding:56px 5vw 32px}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
 @media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr}}
-.footer-brand{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--white);margin-bottom:12px}
-.footer-brand span{color:var(--emerald)}
+.footer-brand{display:flex;align-items:center}
+.footer-brand img{height:32px;width:auto;display:block;object-fit:contain}
 .footer-tagline{font-size:13px;color:var(--gray1);line-height:1.6;max-width:260px}
 .footer-col-title{font-size:12px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
 .footer-links{list-style:none;display:flex;flex-direction:column;gap:8px}
@@ -184,7 +185,9 @@ footer{background:var(--navy);color:var(--gray2);padding:56px 5vw 32px}
 <div class="announce">🚀 Boost Card is launching May 2026 in New York &amp; Houston — <a href="#waitlist">Join the early access waitlist</a></div>
 
 <nav>
-  <div class="nav-logo">Boost<span>Card</span></div>
+  <div class="nav-logo">
+    <img src="https://boostcc.com/lasset/images/logo/logo.png" alt="Boost Card Logo">
+  </div>
   <div class="nav-links">
     <a href="#features">Features</a>
     <a href="#how-it-works">How it works</a>
@@ -459,7 +462,9 @@ footer{background:var(--navy);color:var(--gray2);padding:56px 5vw 32px}
 <footer>
   <div class="footer-grid">
     <div>
-      <div class="footer-brand">Boost<span>Card</span></div>
+      <div class="footer-brand">
+        <img src="https://boostcc.com/lasset/images/logo/logo.png" alt="Boost Card Logo">
+      </div>
       <div class="footer-tagline">The AI-powered global financial passport. Your passport is your credit score.</div>
       <div style="margin-top:20px;font-size:12px;color:var(--gray1)">📧 mhasan@boostcc.com<br>📍 Based in New York, USA<br>🌐 www.boostcc.com</div>
     </div>
@@ -510,12 +515,10 @@ function joinWaitlist() {
   }
   document.querySelector('.waitlist-form').style.display = 'none';
   document.getElementById('waitlistSuccess').style.display = 'block';
-  // In production: POST to your email service (Mailchimp/ConvertKit)
 }
 document.getElementById('waitlistEmail').addEventListener('keydown', function(e) {
   if (e.key === 'Enter') joinWaitlist();
 });
-// Smooth nav hide on scroll
 let lastScroll = 0;
 window.addEventListener('scroll', () => {
   const nav = document.querySelector('nav');
